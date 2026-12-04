@@ -44,6 +44,24 @@ active_milestone:
         - CURRENT_SPRINT.md
         - CHANGELOG.md
       validation: 'PATH="$HOME/.elan/bin:$PATH" make lock-check && ./scripts/ci.sh && lake build BosonizeLab'
+    - id: T5
+      title: 'QMB-P1F-02 (IDEA-001 & IDEA-004): Finite-dimensional CH19-CH21 4-carrier source-coverage residual ledger and CH18-CH21 non-vacuity carrier witness audit (reconciling 12/12 concrete_bogoliubov_witness conjuncts with zero .lean or lock edits)'
+      status: completed
+      target_files:
+        - docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md
+        - docs/BOOK_AND_SOURCE_COVERAGE_PLAN.md
+        - docs/plans/v1-s9/bl1_and_s9_reconciliation.md
+        - docs/plans/v1-s9/v1_release_readiness_audit.md
+        - BACKLOG.md
+        - KNOWLEDGE_MAP.md
+        - HORIZON.md
+        - README.md
+        - adaptative_roadmap.md
+        - PROJECT_STATE.yaml
+        - CURRENT_SPRINT.md
+        - CHANGELOG.md
+        - LOG_DISCOVERY_AND_PIVOTS.md
+      validation: 'PATH="$HOME/.elan/bin:$PATH" python3 -B scripts/guards/core_lock.py && python3 -B scripts/guards/stub_lock.py --check --strict && python3 -B scripts/audit/check_reference_counterexamples.py && python3 -B scripts/check_book_sources.py && ./scripts/ci.sh'
 milestone_history: []
 verified_invariants:
   - 'core_lock.py: 44 frozen V1 Core files intact + 10 CoupledWire Core files locked (54/54 verified)'
@@ -55,3 +73,4 @@ verified_invariants:
   - 'QMB-DOC-06a (doc/qmb-doc-06a): 3-pillar KNOWLEDGE_MAP.md added (6/10 QMB coverage; 0 edits to Bosonize/Core, BosonizeStubs, docs/, notes/, scripts/, or locks)'
   - 'QMB-P1B-04b (refactor/qmb-p1b-04b-coupled-wire-port): 10 modular Mathlib4-native CoupledWire Core modules (3,303 LOC, max 449 <= 450 LOC, 214 public theorems + 100 defs) + BosonizeLab quarantine (205 LOC, 20 witnesses) verified on standard axioms with 0 warnings, 0 Rank-0/orphan/wheel regressions, unblocking QMB-P1B-04c (-9,114 LOC xxz-benchmark/lean retirement)'
   - 'QMB-P1C-02 (chore/qmb-p1c-02-ch21-stub-locks): stub_locks.v2.json cleanly updated without --accept-changes across all 59 files (44 V1 Core untouched + 10 CoupledWire Core [225 headers, 250 commands] + 5 Ch21 Phase B staging [303 headers, 193 commands] = 1,845 locked headers & 1,837 frozen commands, 0 sorry/admit/axiom/native_decide/whole notes); make lock-check, ./scripts/ci.sh (69 guard + 20 webllm tests, lake build Bosonize & BosonizeStubs), and lake build BosonizeLab PASS with 0 .lean or core_locks.json edits'
+  - 'QMB-P1F-02 (doc/qmb-p1f-02-source-coverage-and-witness-audit): IDEA-001 (4-carrier [C1]-[C4] CH19-CH21 source-coverage residual ledger across miranda_2003, von_delft_schoeller_1998, senechal_1999, & selected giamarchi_2004, flagging 21.3.tex:606 thm:ch19-exponent-dictionary as [C4]) and IDEA-004 (12/12 concrete_bogoliubov_witness conjuncts verified in frozen Ch18Bogoliubov.lean:792-925 [55/55 std axioms] + complete CH18-CH21 & CoupledWire witness table) audited in docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md with 0 .lean edits, BosonizeStubs/Ch21*.lean kept in staging, and byte-exact SHA-256 preservation of core_locks.json (6421cf1a...) & stub_locks.v2.json (70996885...)'

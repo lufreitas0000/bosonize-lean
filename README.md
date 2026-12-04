@@ -12,6 +12,8 @@ Bosonize-Lean develops exact algebraic results for one-dimensional lattice boson
 
 ## Current status
 
+> **Reconciled Live Baseline (`2026-12-04`, `main @ 41ceedd4ea50`, `QMB-P1F-02`):** `Bosonize/Core/` holds **`54` frozen Core modules** (`44` V1 Core covering CH01–20, A01–A10, V1S1–V1S6 + `10` pinned-Mathlib4 `CoupledWire` modules, verified by `core_lock.py`, plus `20` quarantined `BosonizeLab` witnesses), and `BosonizeStubs/` holds **`5` Phase B Ch21 staging modules** (`383` exported decls, `5/5` companions, standard axioms only) frozen in-place inside `59`-file [`docs/spec/stub_locks.v2.json`](docs/spec/stub_locks.v2.json) (`make lock-check` and `./scripts/ci.sh` PASS) awaiting human Phase C promotion. See [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) and [`docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md`](docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md) (closing `IDEA-001` & `IDEA-004`). The table below preserves the historical `2026-10-17` snapshot.
+
 | Scope | Status | Evidence and limits |
 | --- | --- | --- |
 | CH01–18 and implemented support | Phase C complete; promoted and frozen | See the chapter records under `docs/webllm/chapters/` and the [adaptive roadmap](adaptative_roadmap.md). |
@@ -103,4 +105,4 @@ Lean chapters follow three reviewed phases:
 
 The chapter phase record describes Lean status. The LaTeX catalog and import manifest separately describe book inclusion and editorial review. Neither status is inferred from the other.
 
-See the [formalizer workflow](.agents/skills/formalizer/SKILL.md), [pedagogical synchronization guidance](.agents/skills/pedagogical-sync/SKILL.md), [LaTeX writing workflow](docs/webllm/LATEX_WORKFLOW.md), and [adaptive roadmap](adaptative_roadmap.md) for the detailed procedures.
+See [the formalization strategy](docs/strategy.md), [project principles](.agents/rules/bosonize_principles.md), [LaTeX writing workflow](docs/webllm/LATEX_WORKFLOW.md), [CH19–CH21 source-coverage & witness audit](docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md), and [adaptive roadmap](adaptative_roadmap.md) for the detailed procedures.

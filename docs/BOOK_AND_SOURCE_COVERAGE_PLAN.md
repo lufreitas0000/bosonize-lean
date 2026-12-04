@@ -1,7 +1,6 @@
 # Detailed book and finite-regulator source coverage
 
-Date: 2026-10-15. Status: planning only; no writing, proof work or external job
-starts with this document. See the [adaptive roadmap](../adaptative_roadmap.md).
+Date: 2026-10-15 (reconciled 2026-12-04 under `QMB-P1F-02`). Status: planning and live source-coverage reconciliation; no new Lean proof work starts with this document. See the [adaptive roadmap](../adaptative_roadmap.md) and the completed CH19–CH21 ledger in [`docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md`](plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md).
 
 ## Deliverables and present evidence
 
@@ -16,7 +15,7 @@ it does not mean the Lean development avoids its permitted classical axioms.
 A shorter academic review paper is a distinct backlog deliverable. Derive it later
 from the accepted book and theorem map, rather than writing two versions in parallel.
 
-Current status (2026-10-17): 34 frozen Core files cover CH01–20 within their reviewed scopes and implemented support. CH19/A08 (62 contracts) and finite CH20 (64 contracts) are Phase C complete. CH20b is the working label for the open Chapter 20 completion bridge, not another numbered chapter. CH21 has an R&D proposal but no accepted Lean interface. Polynomial CCR, formal-series results and finite CAR comparisons remain distinct. The book master includes CH01–21; manuscript inclusion does not imply proof acceptance.
+Current status (reconciled 2026-12-04 on `main @ 41ceedd4ea50`; historical `2026-10-17` snapshot had `34` Core files): **`54` frozen Core files** (`44` V1 Core modules covering CH01–20, A01–A10, and V1S1–V1S6 + `10` pinned-Mathlib4 `CoupledWire` modules consolidated in `QMB-P1B-04b`, SHA-256 verified by `core_lock.py`, plus `20` quarantined `BosonizeLab` witnesses) and **`5` Phase B staging modules** (`BosonizeStubs/Ch21*.lean`, `6,867` LOC, `383` exported declarations with `5/5` mirrored companions, `0` `sorry`, `0` warnings, standard axioms only) frozen in-place in `59`-file [`docs/spec/stub_locks.v2.json`](spec/stub_locks.v2.json) (`1,845` locked headers, `1,837` frozen commands; `make lock-check` and `./scripts/ci.sh` PASS post-`QMB-P1C-02`) while awaiting human Phase C Core promotion. CH19/A08 (`62` contracts), finite CH20 (`64` contracts), and `V1S1`–`V1S6` are Phase C complete; CH20b remains the working label for open Chapter 20 theoretical bridge questions, not another numbered chapter. Polynomial CCR, formal-series results, and finite CAR comparisons remain strictly separated under `[C1]`–`[C4]` ([CH19–CH21 source-coverage & witness audit](plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md)). The book master includes CH01–21; manuscript inclusion does not imply Lean Phase C promotion.
 
 Version 1 closes the agreed CH20 bridge, finite CH21 and release/coverage gates as a standalone project. Version 2 is a future complete refactor built on finiteQMB, after version 1 acceptance. The immediate scope is status reconciliation and theory prompts; no new Lean R&D starts now. The earlier page counts and draft inventories were planning snapshots, not current build measurements.
 
@@ -79,12 +78,15 @@ source covered merely because a related chapter exists.
 
 ## Literature coverage ledger: first required content artifact
 
-Canonical local inputs are under the separate workspace repository
-`References/references-transcripts/`: `miranda_2003`,
+Canonical local inputs live under the separate workspace repository
+[`library/references-transcripts/`](../../../../library/references-transcripts/): `miranda_2003`,
 `von_delft_schoeller_1998`, `senechal_1999`, and selected `giamarchi_2004` sections.
 Transcripts are navigational evidence, not infallible mathematical authorities;
 check suspect equations against the printed source. No broad OCR or transcript
-rewriting is part of the present plan.
+rewriting is part of the present plan. The completed CH19–CH21 four-carrier
+source-coverage residual ledger and CH18–CH21 non-vacuity carrier witness audit
+(`QMB-P1F-02`, closing `IDEA-001` & `IDEA-004`) live in
+[`docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md`](plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md).
 
 Create one row per source section and then per substantive claim. Required fields:
 source identity and section/page; exact claim; finite model/regulator; status;
@@ -117,14 +119,10 @@ silently put requested source topics into an optional backlog.
 - Establish a reviewed notation/normalization specification before parallel writing.
   Resolve current density direction, nonwrapping definition, CCR sign and Sugawara
   product order discrepancies; record exceptions explicitly.
-- A Jules task owns one chapter or small coherent section batch and fixed output
-  paths. Its packet includes the exact source snapshot, final Lean contracts,
-  companion mapping, prerequisite sections, notation version and review findings.
+- *(Historical workflow note: Google Jules retired after November 10, 2026; active chapter/editorial batches route through `agentctl` complimentary pools or local models with the same strict packet, fixed output paths, and deterministic CI gates.)* Each editorial task owns one chapter or small coherent section batch and fixed output paths. Its packet includes the exact source snapshot, final Lean contracts, companion mapping, prerequisite sections, notation version and review findings.
 - Separate authorship of chapter text, shared notation and master-book integration.
   A second worker never edits the same chapter while its task is active.
-- Jules compiles locally in its configured VM; deterministic independent CI builds
-  the actual whole book, rejects undefined/duplicate labels, checks inclusion and
-  notation policies, and retains the PDF/logs. Compilation is not semantic review.
+- Deterministic local/CI verification builds the actual whole book, rejects undefined/duplicate labels, checks inclusion and notation policies, and retains the PDF/logs. Compilation is not semantic review.
 - A reviewer through the OpenAI API checks source fidelity, each proof and its
   hypotheses, finite carrier, notation and completeness. Gemini API can supply
   an independent provider for critical cases under its own budget. Keep the

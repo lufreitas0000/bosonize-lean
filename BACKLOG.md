@@ -3,11 +3,11 @@
 **Scope:** uncommitted or explicitly deferred mathematical directions, not the version-1 execution milestones already contained in [adaptative_roadmap.md](adaptative_roadmap.md). [Current sprint brief](CURRENT_SPRINT.md) records only the reconciliation gate. All proof acceptance and frozen interfaces remain in their own Core/contracts/verification sources.
 
 ## IDEA-001 — Finite-dimensional source-coverage residual ledger
-Status: investigating
+Status: audited (QMB-P1F-02 — CH19–CH21 4-carrier ledger published; out-of-V1 extensions preserved open)
 Source: original cross-project backlog §5.1 CH19–CH21 manuscript and literature tasks; existing [book/source coverage plan](docs/BOOK_AND_SOURCE_COVERAGE_PLAN.md).
 Question: which requested source claims have a proved finite-dimensional regulator interpretation with explicit residual, rather than only an analogy or inclusion in a manuscript draft?
-Evidence: prior completion ledger is historical; it does not prove exhaustive source-to-theorem coverage.
-First check: classify one source equation by assumptions, finite carrier and proved theorem name, with an explicit unsupported/unknown disposition.
+Evidence: completed CH19–CH21 four-carrier (`[C1]`–`[C4]`) source-coverage & regulator-residual ledger across `miranda_2003`, `von_delft_schoeller_1998`, `senechal_1999`, and selected `giamarchi_2004` in [ch19_ch21_source_coverage_and_witness_audit.md](docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md) (`main @ 41ceedd4ea50`, flagging `21.3.tex:606` `thm:ch19-exponent-dictionary` as `[C4]` and keeping Miranda XV / vDS §10 / Sénéchal §2,§7,§8,App. A / Giamarchi non-selected sections explicitly outside V1).
+First check: closed for CH19–CH21; any future extension outside V1 requires a separate reviewed extension card.
 
 ## IDEA-002 — Standalone version-2 comparison with finite-QMB
 Status: deferred
@@ -26,12 +26,12 @@ First check: exact smallest finite model and a falsifiable finite-volume compari
 Trigger: owner chooses a new non-V1 scope.
 
 ## IDEA-004 — Concrete non-vacuity carrier witnesses
-Status: investigating
+Status: resolved (QMB-P1F-02 — 12/12 `concrete_bogoliubov_witness` conjuncts verified in frozen Core)
 Source: original §5.1 `concrete_bogoliubov_witness` pending conjunct; `docs/plans/` proof receipt history.
 Question: is the exact original statement still open at the current branch, and would a finite explicit witness establish *nontriviality* without weakening theorem hypotheses?
-Evidence: the original source states 11/12 conjuncts, a dated claim that must be verified against the precise Lean source.
-First check: locate the locked theorem signature, compile the named module, inspect #print axioms and exact proposition.
-Trigger: current theorem-status reconciliation (not automatic declaration of a new task).
+Evidence: closed by live kernel inspection of frozen [Bosonize/Core/Ch18Bogoliubov.lean](Bosonize/Core/Ch18Bogoliubov.lean#L792-L925) (`h = 8, M = 2, K = 2, m = 2, (v1, v2, u, c, s) = (17, 15, 8, 5/4, 3/4)`): all `12/12` conjuncts (`part1`..`part12`, including Part 8 `dressedModeNumber ≠ 0`) are proved with `0` `sorry` and standard axioms only (`audit_axioms.py` `55/55` PASS), paired with the complete CH18–CH21 & `CoupledWire` non-vacuity witness table in [ch19_ch21_source_coverage_and_witness_audit.md](docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md) (zero `.lean` or lock edits).
+First check: completed (`core_locks.json` `54/54` & `stub_locks.v2.json` `59/59` preserved byte-exact).
+Trigger: closed by theorem-status reconciliation; no new Lean task needed.
 
 ## Planned milestones NOT copied as IDEA entries
 

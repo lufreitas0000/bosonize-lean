@@ -4,11 +4,12 @@ phase: Phase B -> Phase C Gate
 milestone: V1-S9
 status: active
 owner: lufreitas0000
-last_updated: "2026-11-21"
+last_updated: "2026-12-04"
 tags: [bosonize-lean, v1-s9, ch21, release-readiness, audit]
 depends_on:
   - CURRENT_SPRINT.md
   - docs/plans/v1-s9/bl1_and_s9_reconciliation.md
+  - docs/plans/v1-s9/ch19_ch21_source_coverage_and_witness_audit.md
   - docs/plans/v1-s9/ch21_phase_b_referee.md
   - BosonizeStubs/Ch21SpinfulModels.lean
   - BosonizeStubs/Ch21CocycleAndLeakage.lean
@@ -25,56 +26,56 @@ depends_on:
 
 # V1 Release Readiness & Chapter 21 Pedagogical Coverage Audit
 
-**Date:** 2026-11-21 (updated under Wave 26 & Wave 32 Phase B closure)  
-**Repository Baseline:** `main` at `5b5bf53` (`Ch21SpinfulModels`, `Ch21CocycleAndLeakage`, `Ch21BudgetAndSWBridge`) + uncommitted Wave 32 staging modules (`BosonizeStubs/Ch21AnalyticSWCore.lean` and `BosonizeStubs/Ch21AnalyticRemainder.lean`) and companion/audit updates (`bosonize-lean`)  
-**Scope:** Verification of frozen Core (`Bosonize/Core/`), all five Phase B staging modules (`BosonizeStubs/Ch21SpinfulModels.lean`, `BosonizeStubs/Ch21CocycleAndLeakage.lean`, `BosonizeStubs/Ch21BudgetAndSWBridge.lean`, `BosonizeStubs/Ch21AnalyticSWCore.lean`, and `BosonizeStubs/Ch21AnalyticRemainder.lean`), guard/WebLLM/book-check scripts, and claim-by-claim reconciliation against [`notes/latex/chapters/ch21_spinful_umklapp.tex`](../../../notes/latex/chapters/ch21_spinful_umklapp.tex) (`sections/21.1.tex`–`21.4.tex`). `Bosonize/Core/`, `BosonizeStubs.lean`, `BosonizeStubs/Ch21SpinfulModels.lean`, `BosonizeStubs/Ch21CocycleAndLeakage.lean`, `BosonizeStubs/Ch21BudgetAndSWBridge.lean`, `core_locks.json`, `docs/spec/stub_locks.v2.json`, and `notes/latex/` remain untouched in Wave 32.
+**Date:** 2026-12-04 (reconciled under `QMB-P1F-02` following `QMB-P1B-04b` `CoupledWire` Core consolidation and `QMB-P1C-02` strict `59`-file stub-lock baselining; supersedes the `2026-11-21` `5b5bf53` pre-lock snapshot)  
+**Repository Baseline:** `main @ 41ceedd4ea503aa7a682435c8a89af03721ca811` (`54` frozen Core files = `44` V1 + `10` `CoupledWire`, `20` quarantined `BosonizeLab` witnesses, and all `5` `BosonizeStubs/Ch21*.lean` staging modules frozen in-place in `59`-file `docs/spec/stub_locks.v2.json`)  
+**Scope:** Verification of frozen Core (`Bosonize/Core/`), all five Phase B staging modules (`BosonizeStubs/Ch21*.lean`), guard/WebLLM/book-check scripts, and claim-by-claim reconciliation against [`notes/latex/chapters/ch21_spinful_umklapp.tex`](../../../notes/latex/chapters/ch21_spinful_umklapp.tex) (`sections/21.1.tex`–`21.4.tex`) and the full CH19–CH21 source-coverage & witness audit [`ch19_ch21_source_coverage_and_witness_audit.md`](./ch19_ch21_source_coverage_and_witness_audit.md). Zero `.lean` files, `core_locks.json`, `stub_locks.v2.json`, or `notes/latex/` are modified in `QMB-P1F-02`.
 
 ---
 
 ## 1. Executive Verdict
 
-- **Frozen Core (`Bosonize`, 44 files):** **PASS / V1-READY.** `core_lock.py` verifies all `44` Core files untouched, `lake --wfail build Bosonize` succeeds with `0` warnings, and all `69` guard unit tests pass.
-- **Chapter 21 (`BosonizeStubs/Ch21*.lean`, 5 staging modules, 6,867 lines total):** **PHASE B COMPLETE (ALL FINITE-CAR, COCYCLE, QUADRATIC BLOCK, GENERAL CHARGE-BOX LEAKAGE, GRADED BUDGET, GENERAL-`h` SINGLET SIGN, `Ch21 → A10` BRIDGE, AND ANALYTIC SW TAYLOR REMAINDER GAPS CLOSED) — AWAITING HUMAN PHASE C GATE.**
+- **Frozen Core (`Bosonize`, `54` files = `44` V1 + `10` `CoupledWire`):** **PASS / V1-READY.** `core_lock.py` verifies all `54/54` Core files untouched (SHA-256 `6421cf1a...`), `lake --wfail build Bosonize` and `lake build BosonizeLab` succeed with `0` warnings, and all `69` guard + `20` WebLLM unit tests pass.
+- **Strict Statement & Command Lock (`docs/spec/stub_locks.v2.json`, `59` files):** **PASS (exit `0`) post-`QMB-P1C-02`.** `stub_lock.py --check --strict` / `make lock-check` verifies all `1,845` declaration headers and `1,837` frozen commands across `44` V1 Core + `10` `CoupledWire` Core + `5` `BosonizeStubs/Ch21*.lean` modules (SHA-256 `70996885...`).
+- **Chapter 21 (`BosonizeStubs/Ch21*.lean`, `5` staging modules, `6,867` lines total):** **PHASE B COMPLETE & STATEMENT-FROZEN IN-PLACE — AWAITING HUMAN PHASE C PROMOTION TO `Bosonize/Core/`.**
   - [`BosonizeStubs/Ch21SpinfulModels.lean`](../../../BosonizeStubs/Ch21SpinfulModels.lean): `2,624` lines (`86` exported proofs [`15` `theorem`s + `71` `lemma`s] + `62` exported data/instance commands [`56` `def` + `1` `abbrev` + `1` `structure` + `4` `local instance`s] = `148` audited exported declarations, plus `35` `private lemma`s), zero warnings, zero `sorry`s, standard axioms only.
   - [`BosonizeStubs/Ch21CocycleAndLeakage.lean`](../../../BosonizeStubs/Ch21CocycleAndLeakage.lean) (`[V1-S9-U5]`): `1,226` lines (`77` exported proofs [`31` `theorem`s + `46` `lemma`s] + `37` exported data/instance commands [`30` `def` + `2` `abbrev` + `1` `structure` + `4` `local instance`s] = `114` audited exported declarations), zero warnings, zero `sorry`s, standard axioms only ([`docs/companion/BosonizeStubs/Ch21CocycleAndLeakage.md`](../../companion/BosonizeStubs/Ch21CocycleAndLeakage.md)).
   - [`BosonizeStubs/Ch21BudgetAndSWBridge.lean`](../../../BosonizeStubs/Ch21BudgetAndSWBridge.lean) (Wave 26): `1,664` lines (`36` exported proofs [`19` `theorem`s + `17` `lemma`s] + `27` exported data/instance commands [`23` `def`s + `4` `local instance`s] = `63` audited exported declarations, plus `20` `private lemma`s), zero warnings, zero `sorry`s, standard axioms only ([`docs/companion/BosonizeStubs/Ch21BudgetAndSWBridge.md`](../../companion/BosonizeStubs/Ch21BudgetAndSWBridge.md)).
   - [`BosonizeStubs/Ch21AnalyticSWCore.lean`](../../../BosonizeStubs/Ch21AnalyticSWCore.lean) (Wave 32 leaf `module`, zero `Bosonize` dependencies): `558` lines (`18` exported proofs [`7` `theorem`s + `11` `lemma`s] + `7` exported data commands [`7` `def`s] = `25` audited exported declarations, plus `3` `private lemma`s), compiles with `-DwarningAsError=true` and `lake --wfail build BosonizeStubs` with zero warnings and zero `sorry`s, and passes `audit_axioms.py` (`PASS: 25 freshly built data/theorem declarations`, standard axioms `[propext, Classical.choice, Quot.sound]` only; companion at [`docs/companion/BosonizeStubs/Ch21AnalyticSWCore.md`](../../companion/BosonizeStubs/Ch21AnalyticSWCore.md)).
   - [`BosonizeStubs/Ch21AnalyticRemainder.lean`](../../../BosonizeStubs/Ch21AnalyticRemainder.lean) (Wave 32 instantiations): `795` lines (`24` exported proofs [`12` `theorem`s + `12` `lemma`s] + `9` exported data/instance commands [`5` `def`s + `4` `local instance`s] = `33` audited exported declarations, plus `4` `private lemma`s), compiles with `-DwarningAsError=true` and `lake --wfail build BosonizeStubs` with zero warnings and zero `sorry`s, and passes `audit_axioms.py` (`PASS: 33 freshly built data/theorem declarations`, combined `58` Wave 32 declarations on standard axioms only; companion at [`docs/companion/BosonizeStubs/Ch21AnalyticRemainder.md`](../../companion/BosonizeStubs/Ch21AnalyticRemainder.md)).
-  - Only one automated gate intentionally returns exit `1` in Phase B:
-    1. `stub_lock.py --check --strict` rejects the five unbaselined Phase B staging files (`Ch21AnalyticRemainder.lean`, `Ch21AnalyticSWCore.lean`, `Ch21BudgetAndSWBridge.lean`, `Ch21CocycleAndLeakage.lean`, `Ch21SpinfulModels.lean`) as `NEW file not in the baseline`, awaiting human Phase C review and `docs/spec/stub_locks.v2.json` / `core_locks.json` update.
-- **Pedagogical Coverage (`ch21_spinful_umklapp.tex`):** **ALL FINITE-CAR, ALGEBRAIC, AND FINITE-CARRIER ANALYTIC SW CLAIMS PROVED; ONLY CONTINUUM/RG PHYSICS CLAIMS REMAIN UNFORMALIZED.**
+  - **Phase C Promotion Gate:** All automated checks (`core_lock.py`, `stub_lock.py --check --strict`, `./scripts/ci.sh`, `check_book_sources.py`, `check_reference_counterexamples.py`) pass with exit `0`; promotion of `BosonizeStubs/Ch21*.lean` into `Bosonize/Core/` and updating `core_locks.json` + `stub_locks.v2.json` remains strictly human-gated (`⭐ PI`).
+- **Pedagogical Coverage (`ch21_spinful_umklapp.tex` & CH19–CH21 Source Audit):** **ALL FINITE-CAR, ALGEBRAIC, AND FINITE-CARRIER ANALYTIC SW CLAIMS PROVED; ONLY `[C4]` CONTINUUM/RG PHYSICS CLAIMS REMAIN UNFORMALIZED** (full CH19–CH21 4-carrier ledger & `12/12` `concrete_bogoliubov_witness` audit in [`ch19_ch21_source_coverage_and_witness_audit.md`](./ch19_ch21_source_coverage_and_witness_audit.md)).
   - Under Wave 26, [`BosonizeStubs/Ch21BudgetAndSWBridge.lean`](../../../BosonizeStubs/Ch21BudgetAndSWBridge.lean) closed `eq:ch21-budget-energy-sum`, `eq:ch21-not-product-cutoff` (graded direct-sum decomposition and `K = 1` product-cutoff counterexample for all `0 < h`), `eq:ch21-pair-general-sign` (general-`h` singlet Klein-sign product `(-1)^(h + 1)` and ground-to-ground amplitudes `±(-1)^(h + 1) / (2h)`), `prop:ch21-sw-intermediate` (`eq:ch21-sw-intermediate-sum`, `eq:ch21-sw-diagonal-shift`, ordered sign rule), and the concrete `Ch21 → A10` spinful Umklapp block instantiation (both matrix-level and operator-level `A10.sw_compressed_bch_second_order`, yielding `-g_U² / (32 h⁵)`, `-g_U² / 1024` at `h = 2`).
   - Under Wave 32, [`BosonizeStubs/Ch21AnalyticSWCore.lean`](../../../BosonizeStubs/Ch21AnalyticSWCore.lean) and [`BosonizeStubs/Ch21AnalyticRemainder.lean`](../../../BosonizeStubs/Ch21AnalyticRemainder.lean) closed `prop:ch21-sw-analytic-remainder` (`eq:ch21-rem-definition`, `eq:ch21-sw-exact-plus-remainder`, `eq:ch21-sw-integral-remainder`, `eq:ch21-sw-norm-bound` on general unital `CStarRing` Banach algebras via FTC + unitary invariance + orthogonal projection contraction), the full analytic trigonometric rotation and exact eigenvalue/discrepancy witness of `ex:ch21-sw-two-level` (`S₁² = -I`, `exp(t S₁)`, `eq:ch21-sw-2x2-rotated`, `eq:ch21-sw-2x2-off`, `eq:ch21-sw-2x2-eigvals`, `-1/3 ≠ -4/9` at `t = 2/3`, plus `(8/3)|t|³` remainder bound), and the concrete Fock-space operator-norm remainder bound `|t|³ |g_U|³ / (96 h⁸)` (`|t|³ |g_U|³ / 24576` at `h = 2`) directly on `umklappBlock_a10_bch_bridge`.
   - Continuum/RG physics theorems (`prop:ch21-continuum-charge-spin-decoupling`, `thm:ch21-umklapp-spin-cancel`, `thm:ch21-scaling-dimension-mott`) remain explicitly outside the finite-carrier Lean formalization.
 
 ---
 
-## 2. Executed Verification Commands & Observed Results
+## 2. Executed Verification Commands & Observed Results (`main @ 41ceedd4ea50`, `2026-12-04`)
 
-All commands were executed directly in `/home/lu/Projects/research/qmb/bosonize-lean` after the final Wave 32 leaf-`module` split (with `PATH="$HOME/.elan/bin:$PATH"`):
+All commands were executed directly in `/home/lu/Projects/research/qmb/bosonize-lean` on `main @ 41ceedd4ea50` (with `PATH="$HOME/.elan/bin:$PATH"`):
 
 | # | Command | Exit | Observed Output / Notes |
 | :--- | :--- | :--- | :--- |
-| 1 | `python3 scripts/guards/core_lock.py` | `0` | `[core_lock] Verified 44 complete Core source file(s).` |
+| 1 | `python3 -B scripts/guards/core_lock.py` | `0` | `[core_lock] Verified 54 complete Core source file(s).` (`44` V1 + `10` `CoupledWire`; SHA-256 `6421cf1a...`). |
 | 2 | `python3 -m unittest discover -s scripts/guards -p 'test_*.py'` | `0` | `Ran 69 tests` — `OK`. |
 | 3 | `PATH="$HOME/.elan/bin:$PATH" python3 -m unittest discover -s scripts/webllm -p 'test_*.py'` | `0` | `Ran 20 tests` — `OK`. |
-| 4 | `PATH="$HOME/.elan/bin:$PATH" lake --wfail build Bosonize` | `0` | Core builds cleanly (`0` warnings across all `44` Core files). |
-| 5 | `PATH="$HOME/.elan/bin:$PATH" lake --wfail build BosonizeStubs` | `0` | `Build completed successfully (3463 jobs)`, `0` warnings across all `5` staging modules (`Ch21SpinfulModels`, `Ch21CocycleAndLeakage`, `Ch21BudgetAndSWBridge`, `Ch21AnalyticSWCore`, `Ch21AnalyticRemainder`). |
-| 6 | `PATH="$HOME/.elan/bin:$PATH" lake env lean -DwarningAsError=true BosonizeStubs/Ch21AnalyticSWCore.lean` | `0` | Zero output, zero warnings, zero `sorry`s. |
-| 7 | `PATH="$HOME/.elan/bin:$PATH" lake env lean -DwarningAsError=true BosonizeStubs/Ch21AnalyticRemainder.lean` | `0` | Zero output, zero warnings, zero `sorry`s. |
-| 8 | `PATH="$HOME/.elan/bin:$PATH" python3 scripts/webllm/audit_axioms.py BosonizeStubs/Ch21AnalyticSWCore.lean BosonizeStubs/Ch21AnalyticRemainder.lean` | `0` | `PASS: 58 freshly built data/theorem declarations` (`25` in `Ch21AnalyticSWCore` + `33` in `Ch21AnalyticRemainder`; standard axioms `[propext, Classical.choice, Quot.sound]` only). |
-| 9 | `python3 scripts/guards/stub_lock.py --check --strict` | `1` | Rejects only the five expected unbaselined Phase B staging files: `Ch21AnalyticRemainder.lean` (`28 unlocked lemma(s), 19 unfrozen command(s)`), `Ch21AnalyticSWCore.lean` (`21 unlocked lemma(s), 34 unfrozen command(s)`), `Ch21BudgetAndSWBridge.lean` (`56 unlocked lemma(s), 33 unfrozen command(s)`), `Ch21CocycleAndLeakage.lean` (`77 unlocked lemma(s), 41 unfrozen command(s)`), and `Ch21SpinfulModels.lean` (`121 unlocked lemma(s), 66 unfrozen command(s)`). Expected until human Phase C baseline update. |
-| 10 | `python3 scripts/check_book_sources.py` | `0` | `PASS: master includes chapters 19; sections 20.1, 20.2, 20.3, 21.1, 21.2, 21.3, 21.4`. |
-| 11 | `python3 /home/lu/Projects/scripts/uow.py check --repo bosonize-lean` | `0` | `[PASS] bosonize-lean` / `Summary: 1/1 passed.` |
+| 4 | `PATH="$HOME/.elan/bin:$PATH" lake --wfail build Bosonize` | `0` | Core builds cleanly (`0` warnings across all `54` Core files). |
+| 5 | `PATH="$HOME/.elan/bin:$PATH" lake --wfail build BosonizeStubs && lake build BosonizeLab` | `0` | `0` warnings across all `5` staging modules (`Ch21*`) and `20` quarantined `BosonizeLab` witnesses. |
+| 6 | `PATH="$HOME/.elan/bin:$PATH" python3 -B scripts/webllm/audit_axioms.py Bosonize/Core/Ch18Bogoliubov.lean` | `0` | `PASS: 55 freshly built data/theorem declarations` (reconciles `12/12` `concrete_bogoliubov_witness` conjuncts for `IDEA-004` on `[propext, Classical.choice, Quot.sound]`). |
+| 7 | `python3 -B scripts/guards/stub_lock.py --check --strict` | `0` | `[stub_lock] Verification PASSED: 1845 statement(s) and 1837 frozen command(s) verified.` across `59` files (SHA-256 `70996885...`, baselined in-place under `QMB-P1C-02`). |
+| 8 | `python3 -B scripts/audit/check_reference_counterexamples.py` | `0` | `7/7` exact finite-CAR/algebraic counterexamples PASS. |
+| 9 | `python3 -B scripts/check_book_sources.py` | `0` | `PASS: master includes chapters 19; sections 20.1, 20.2, 20.3, 21.1, 21.2, 21.3, 21.4`. |
+| 10 | `python3 -B .agents/scripts/repo_governance_gate.py --repo . --base-ref 41ceedd4ea50` | `0` | `PASS` (`0` errors; raw `uow.py check` flags `17` pre-existing grandfathered `>800`-LOC files under out-of-scope Hub PR #27 `SUP-20261128-e9c5ba`). |
 
 ---
 
-## 3. Epistemic Separation: Frozen Core vs. Phase B Staging
+## 3. Epistemic Separation: Frozen Core vs. Quarantined Lab vs. Phase B Staging
 
 | Tier | Modules | Status | Lock / Audit State |
 | :--- | :--- | :--- | :--- |
-| **Frozen Core (`Bosonize/Core/`)** | `44` modules (`A01`–`A10`, `Ch01`–`Ch20`, `V1S1`–`V1S6`) | **Verified & Frozen** | `core_lock.py` exit `0`; `lake --wfail build Bosonize` exit `0` (`0` warnings). |
-| **Phase B Staging (`BosonizeStubs/`)** | [`Ch21SpinfulModels.lean`](../../../BosonizeStubs/Ch21SpinfulModels.lean) ([companion](../../companion/BosonizeStubs/Ch21SpinfulModels.md)), [`Ch21CocycleAndLeakage.lean`](../../../BosonizeStubs/Ch21CocycleAndLeakage.lean) ([companion](../../companion/BosonizeStubs/Ch21CocycleAndLeakage.md)), [`Ch21BudgetAndSWBridge.lean`](../../../BosonizeStubs/Ch21BudgetAndSWBridge.lean) ([companion](../../companion/BosonizeStubs/Ch21BudgetAndSWBridge.md)), [`Ch21AnalyticSWCore.lean`](../../../BosonizeStubs/Ch21AnalyticSWCore.lean) ([companion](../../companion/BosonizeStubs/Ch21AnalyticSWCore.md)), [`Ch21AnalyticRemainder.lean`](../../../BosonizeStubs/Ch21AnalyticRemainder.lean) ([companion](../../companion/BosonizeStubs/Ch21AnalyticRemainder.md)) | **Phase B Complete; Awaiting Human Phase C** | `lake --wfail build BosonizeStubs` exit `0`, `0` `sorry`, `0` warnings; `audit_axioms.py` exit `0` (`148 + 114 + 63 + 25 + 33 = 383` exported declarations on standard axioms only; 5/5 mirrored companions complete); `stub_lock.py --strict` exit `1` (unbaselined). |
+| **Frozen Core (`Bosonize/Core/`)** | `54` modules (`44` V1 `A01`–`A10`/`Ch01`–`Ch20`/`V1S1`–`V1S6` + `10` pinned-Mathlib4 `CoupledWire` modules) | **Verified & Frozen** | `core_lock.py` exit `0` (`54/54`); `stub_lock.py --strict` exit `0`; `lake --wfail build Bosonize` exit `0` (`0` warnings). |
+| **Quarantined Lab (`BosonizeLab/`)** | [`BosonizeLab/Lab/CoupledWire/CoupledWireWitnesses.lean`](../../../BosonizeLab/Lab/CoupledWire/CoupledWireWitnesses.lean) (`20` concrete `N_y = 3..6` witnesses) | **Verified & Quarantined** | `lake build BosonizeLab` exit `0` (`0` warnings, `0` Rank-0 bloat in Core). |
+| **Phase B Staging (`BosonizeStubs/`)** | [`Ch21SpinfulModels.lean`](../../../BosonizeStubs/Ch21SpinfulModels.lean) ([companion](../../companion/BosonizeStubs/Ch21SpinfulModels.md)), [`Ch21CocycleAndLeakage.lean`](../../../BosonizeStubs/Ch21CocycleAndLeakage.lean) ([companion](../../companion/BosonizeStubs/Ch21CocycleAndLeakage.md)), [`Ch21BudgetAndSWBridge.lean`](../../../BosonizeStubs/Ch21BudgetAndSWBridge.lean) ([companion](../../companion/BosonizeStubs/Ch21BudgetAndSWBridge.md)), [`Ch21AnalyticSWCore.lean`](../../../BosonizeStubs/Ch21AnalyticSWCore.lean) ([companion](../../companion/BosonizeStubs/Ch21AnalyticSWCore.md)), [`Ch21AnalyticRemainder.lean`](../../../BosonizeStubs/Ch21AnalyticRemainder.lean) ([companion](../../companion/BosonizeStubs/Ch21AnalyticRemainder.md)) | **Phase B Complete & Statement-Frozen In-Place; Awaiting Human Phase C** | `lake --wfail build BosonizeStubs` exit `0`, `0` `sorry`, `0` warnings; `audit_axioms.py` exit `0` (`148 + 114 + 63 + 25 + 33 = 383` exported declarations on standard axioms only; `5/5` mirrored companions complete); `stub_lock.py --strict` exit `0` (frozen in-place in `stub_locks.v2.json` post-`QMB-P1C-02`). |
 
 ---
 
@@ -133,7 +134,7 @@ All commands were executed directly in `/home/lu/Projects/research/qmb/bosonize-
 ## 5. Pedagogical Sync & V1 Release Recommendations
 
 1. **Human Phase C Promotion (Blocking V1 Closure of Ch21):**
-   - Conduct human Phase C review of all five Phase B staging modules ([`Ch21SpinfulModels.lean`](../../../BosonizeStubs/Ch21SpinfulModels.lean), [`Ch21CocycleAndLeakage.lean`](../../../BosonizeStubs/Ch21CocycleAndLeakage.lean), [`Ch21BudgetAndSWBridge.lean`](../../../BosonizeStubs/Ch21BudgetAndSWBridge.lean), [`Ch21AnalyticSWCore.lean`](../../../BosonizeStubs/Ch21AnalyticSWCore.lean), and [`Ch21AnalyticRemainder.lean`](../../../BosonizeStubs/Ch21AnalyticRemainder.lean)), promote to `Bosonize/Core/`, and update [`docs/spec/stub_locks.v2.json`](../../spec/stub_locks.v2.json) + `core_locks.json` so `verify_phase_b.py` and `stub_lock.py --check --strict` pass.
+   - Conduct human Phase C review of all five Phase B staging modules ([`Ch21SpinfulModels.lean`](../../../BosonizeStubs/Ch21SpinfulModels.lean), [`Ch21CocycleAndLeakage.lean`](../../../BosonizeStubs/Ch21CocycleAndLeakage.lean), [`Ch21BudgetAndSWBridge.lean`](../../../BosonizeStubs/Ch21BudgetAndSWBridge.lean), [`Ch21AnalyticSWCore.lean`](../../../BosonizeStubs/Ch21AnalyticSWCore.lean), and [`Ch21AnalyticRemainder.lean`](../../../BosonizeStubs/Ch21AnalyticRemainder.lean)), promote to `Bosonize/Core/` (splitting/modularizing as required for the `<= 800`-LOC Core ratchet), and migrate [`docs/spec/stub_locks.v2.json`](../../spec/stub_locks.v2.json) + `core_locks.json` (currently `stub_lock.py --check --strict` already passes exit `0` across all `59` files with `Ch21*` frozen in-place in staging).
 2. **Tooling Hygiene (RESOLVED in `[V1-S9-U4]`):**
    - `scripts/webllm/audit_axioms.py` filters `private` declarations (`is_private_decl` / `exported_declarations`) and is covered by `20` unit tests in `scripts/webllm/`; `audit_axioms.py` exits `0` across all five Ch21 staging files (`148 + 114 + 63 + 25 + 33 = 383` exported declarations on standard axioms only).
 3. **Pedagogical Sync (`21.1.tex`–`21.4.tex`, `notes/md/ch21_spinful_models.md`):**
