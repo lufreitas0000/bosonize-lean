@@ -36,3 +36,5 @@ Trigger: closed by theorem-status reconciliation; no new Lean task needed.
 ## Planned milestones NOT copied as IDEA entries
 
 The original §5.1 CH20b, CH21 S9, S7/S8 and editorial-review waves remain in the established adaptive roadmap and chapter plans; their status is branch-specific and separately review-gated. Do not preassign new T IDs or claim manuscript text equals a promoted kernel proof.
+
+*(Wave-4A Track E linkage, `2026-12-24`: V1 S7/S8 editorial closure—including resolving the `[C4]` flag at `21.3.tex:606` `thm:ch19-exponent-dictionary`—is sequenced ahead of `NP-001` [`IDEA-002`] and `NP-002`.)*
